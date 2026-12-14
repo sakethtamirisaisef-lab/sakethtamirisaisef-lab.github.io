@@ -49,14 +49,14 @@ a { color: inherit; }
   max-width: 1180px; margin: 0 auto; padding: 44px 24px 4px;
   display: flex; align-items: center; flex-wrap: wrap; gap: 18px 56px;
 }
-.home-top h1 { margin: 0; line-height: 0; padding-bottom: 14px; border-bottom: 2px solid var(--rule); }
-.home-top .topnav { gap: 10px 44px; padding-bottom: 16px; }
-.home-top .topnav a { color: var(--fg); font-size: 18px; }
+.home-top h1 { margin: 0; line-height: 0; padding-bottom: 10px; border-bottom: 2px solid var(--rule); }
+.home-top .topnav { gap: 10px 36px; padding-bottom: 12px; }
+.home-top .topnav a { color: var(--fg); font-size: 16px; }
 .home-top .topnav a::after { content: " →"; font-size: 13px; color: var(--dim); }
 .home-top .topnav a[target="_blank"]::after { content: " ↗"; }
 .home-top .topnav a:hover, .home-top .topnav a:hover::after { color: var(--accent); }
 .home-min { flex: 0 0 auto; width: min(620px, 100%); line-height: 1.4; }
-.sig { display: block; width: min(380px, 80vw); height: auto; }
+.sig { display: block; width: min(250px, 70vw); height: auto; }
 .tagline { color: var(--dim); margin: 12px 0 0; font-size: 14px; }
 
 .home-min h2 {
