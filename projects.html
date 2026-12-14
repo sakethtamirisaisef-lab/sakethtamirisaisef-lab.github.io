@@ -10,41 +10,46 @@
   <script src="theme.js"></script>
 </head>
 <body>
+<nav class="sitenav" aria-label="Pages">
+  <a href="index.html">home</a>
+  <a href="projects.html" aria-current="page">projects</a>
+  <a href="research.html">research</a>
+  <a href="resume.pdf" target="_blank" rel="noopener">resume</a>
+  <a href="github.html">github</a>
+</nav>
   <main class="page">
-    <div class="topbar">
-      <a class="back" href="index.html">home</a>
-      <nav class="topnav" aria-label="Pages">
-        <a href="projects.html" aria-current="page">projects</a>
-        <a href="research.html">research</a>
-        <a href="https://github.com/sakethtamirisaisef-lab" target="_blank" rel="noopener">github</a>
-      </nav>
-    </div>
     <h1>projects</h1>
-    <p class="intro">things i'm building, mostly at the intersection of clinical care and machine learning.</p>
+    <p class="intro">things i'm building, mostly where clinical care meets machine learning.</p>
 
     <div class="item" id="vitalia">
       <span class="title">vitalia labs</span>
-      <p>ai for perioperative and maternal health. three pillars: vitalia care (hospital, patient and pcp portals), a compute layer that connects to any clinic, optimizes workflows and fine-tunes models on each site's own patients, and a healthcare cloud for health ai data centers. smart on fhir, ehr-agnostic. the patient side is aimed at rural and postpartum mothers.</p>
-      <p class="tags-line">founder &amp; ceo · surgical digital twins · maternal health · fhir</p>
+      <p>ai for perioperative and maternal health. clinical data workflows that standardize messy patient records for perioperative and maternal risk prediction, following acc/aha and esaic guidelines. vitalia compute is the ml infrastructure layer: optuna hyperparameter search and distributed model evaluation, and fine-tuning models on each site's own patients.</p>
+      <p class="tags-line">founder · python · fastapi · pytorch · xgboost · lightgbm · fhir</p>
     </div>
 
     <div class="item" id="skindex">
       <a class="title" href="https://github.com/sakethtamirisaisef-lab/F26Convergent_SkinDex" target="_blank" rel="noopener">skindex</a>
-      <p>patient app to track your skin, get personalized care and connect with a dermatologist. a face scan runs a model trained on dermatologist-labeled images, plus a local community for people with the same skin conditions.</p>
+      <p>skin-tracking app. fine-tuned google's derm foundation model on dermatologist-labeled images and shipped an onnx runtime pipeline that detects breakouts, redness, dryness and pigmentation in about 10 seconds. led 3 engineers on a 7-person team to ship the cross-platform app.</p>
       <p class="award-line">best presentation &amp; pitch, texas convergent</p>
-      <p class="tags-line">react native · postgresql · computer vision</p>
+      <p class="tags-line">react native · fastapi · postgresql · supabase · onnx</p>
+    </div>
+
+    <div class="item" id="salespatriot">
+      <span class="title">llm evaluation at salespatriot (yc)</span>
+      <p>automated pipeline that catches llm hallucinations with real-time output validation, plus a benchmarking framework measuring accuracy, latency and consistency across models (95%+ accuracy). advised by prof. paul bottino and harvard seas.</p>
+      <p class="tags-line">python · pytest · async inference · rest apis</p>
+    </div>
+
+    <div class="item" id="census">
+      <span class="title">data infrastructure at vidoori × us census bureau</span>
+      <p>python and sql etl pipelines and aws automation (ec2, s3, lambda) for federal data systems, improving validation, audit traceability and reporting.</p>
+      <p class="tags-line">aws · python · sql · etl</p>
     </div>
 
     <div class="item" id="beaware">
       <span class="title">beaware</span>
       <p>health literacy nonprofit. built hygiene quest hero, a hygiene and nutrition board game for kids, and public health case studies and curriculum used at public universities including ut dallas.</p>
       <p class="tags-line">co-founder &amp; cfo · health literacy · education</p>
-    </div>
-
-    <div class="item" id="policy">
-      <span class="title">health policy</span>
-      <p>drafted health policy bills.</p>
-      <p class="tags-line">policy</p>
     </div>
   </main>
 </body>
