@@ -38,16 +38,29 @@ a { color: inherit; }
 /* ---------- home ---------- */
 .home-wrap {
   display: flex; align-items: center; gap: 56px;
-  min-height: calc(100vh - 60px); max-width: 1180px; margin: 0 auto; padding: 24px 24px 48px;
+  max-width: 1180px; margin: 0 auto; padding: 8px 24px 48px;
 }
+
+.topnav { display: flex; flex-wrap: wrap; }
+.topnav a { text-decoration: none; }
+
+/* home header: signature on the left, links in a row beside it */
+.home-top {
+  max-width: 1180px; margin: 0 auto; padding: 44px 24px 4px;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 18px 56px;
+}
+.home-top h1 { margin: 0; line-height: 0; padding-bottom: 14px; border-bottom: 2px solid var(--rule); }
+.home-top .topnav { gap: 10px 44px; padding-bottom: 16px; }
+.home-top .topnav a { color: var(--fg); font-size: 18px; }
+.home-top .topnav a::after { content: " →"; font-size: 13px; color: var(--dim); }
+.home-top .topnav a[target="_blank"]::after { content: " ↗"; }
+.home-top .topnav a:hover, .home-top .topnav a:hover::after { color: var(--accent); }
 .home-min { flex: 0 0 auto; width: min(620px, 100%); line-height: 1.4; }
-.home-head { padding-bottom: 14px; border-bottom: 2px solid var(--rule); }
-.home-head h1 { margin: 0; line-height: 0; }
-.sig { display: block; width: min(340px, 80vw); height: auto; }
+.sig { display: block; width: min(380px, 80vw); height: auto; }
 .tagline { color: var(--dim); margin: 12px 0 0; font-size: 14px; }
 
 .home-min h2 {
-  font-size: 15px; font-weight: 400; margin: 28px 0 12px;
+  font-size: 15px; font-weight: 400; margin: 24px 0 12px;
   text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--rule);
 }
 .row { display: grid; grid-template-columns: 200px 80px 1fr; gap: 14px; align-items: center; margin: 9px 0; }
@@ -79,6 +92,11 @@ pre#art {
 @media (max-width: 1000px) {
   .home-wrap { flex-direction: column-reverse; align-items: flex-start; gap: 20px; }
   pre#art { align-self: center; font-size: 6px; line-height: 6px; }
+}
+@media (max-width: 760px) {
+  .home-top { padding-top: 64px; }
+  .home-top .topnav { gap: 8px 22px; padding-bottom: 0; }
+  .home-top .topnav a { font-size: 16px; }
 }
 @media (max-width: 560px) {
   .row { grid-template-columns: 112px 52px 1fr; gap: 9px; }
