@@ -55,44 +55,59 @@
 <pre id="art" aria-hidden="true"></pre>
 </div>
 <script>
-// ASCII heart: fill the curve (x²+y²−1)³ − x²y³ ≤ 0 with clinical-ML formulas.
-// Every so often it "beats" (scales up briefly) and a few cells flicker.
-const COLS = 76, ROWS = 34, el = document.getElementById("art");
+// ASCII longhorn: rasterize a steer-head outline into a character grid and fill it
+// with clinical-ML formulas; a few cells flicker each tick.
+const COLS = 78, ROWS = 32, el = document.getElementById("art");
 const FORMULAS = [
-  "S(t)=P(T>t)", "h(t)=f(t)/S(t)", "C-index", "Cox:h(t|x)=h₀(t)e^βx", "KM:Ŝ(t)=Π(1−d/n)",
+  "S(t)=P(T>t)", "h(t)=f(t)/S(t)", "C-index", "h(t|x)=h₀(t)e^βx", "Ŝ(t)=Π(1−d/n)",
   "p(θ|x)∝p(x|θ)p(θ)", "θ←θ−η∇L(θ)", "attn=softmax(QK'/√d)V", "AUROC", "σ(z)=1/(1+e^−z)",
-  "L=−Σy·log ŷ", "SpO₂", "HR", "MAP=(SBP+2DBP)/3", "APGAR", "FHIR", "z=(x−μ)/σ",
-  "KL(p||q)", "E[X]=Σx·p(x)", "F1=2PR/(P+R)", "argmax p(y|x)", "N(μ,σ²)",
+  "L=−Σy·log ŷ", "SpO₂", "MAP=(SBP+2DBP)/3", "APGAR", "FHIR", "z=(x−μ)/σ",
+  "KL(p||q)", "E[X]=Σx·p(x)", "F1=2PR/(P+R)", "argmax p(y|x)", "N(μ,σ²)", "hook 'em",
 ];
-const chars = [...(FORMULAS.join(" · ") + " · ")];
-const glyphs = [...new Set(chars)].filter(c => c !== " ");
-
-function mask(scale) {
-  const m = [];
-  for (let r = 0; r < ROWS; r++) for (let q = 0; q < COLS; q++) {
-    // monospace cells are ~2x taller than wide, so x is squashed
-    const x = ((q - COLS / 2 + 0.5) / (COLS / 2)) * 1.35 / scale;
-    const y = -((r - ROWS / 2 + 0.5) / (ROWS / 2)) * 1.35 / scale + 0.12;
-    const a = x * x + y * y - 1;
-    m.push(a * a * a - x * x * y * y * y <= 0);
-  }
-  return m;
+// right half of the outline (x ≥ 0, y up); mirrored for the left side.
+const TOP = [ // horn tip → top of the head
+  [0.92, 0.88], [0.87, 0.70], [0.79, 0.55], [0.67, 0.44], [0.54, 0.37], [0.36, 0.37], [0.18, 0.39], [0.00, 0.39],
+];
+const UNDER = [ // under the horn, the ear, then down the face to the muzzle
+  [1.00, 0.88], [0.99, 0.62], [0.93, 0.36], [0.80, 0.17], [0.62, 0.06], [0.42, 0.02],
+  [0.45, -0.08], [0.36, -0.17], [0.26, -0.18], [0.24, -0.47], [0.18, -0.77], [0.11, -0.96], [0.00, -1.00],
+];
+const pts = [
+  ...TOP.map(([x, y]) => [-x, y]),                       // left tip → center top
+  ...TOP.slice(0, -1).reverse(),                         // center top → right tip
+  ...UNDER,                                              // right tip → muzzle
+  ...UNDER.slice(0, -1).reverse().map(([x, y]) => [-x, y]), // muzzle → left tip
+];
+const c = document.createElement("canvas"), S = 4;
+c.width = COLS * S; c.height = ROWS * S;
+const ctx = c.getContext("2d");
+const Y0 = 0.88, Y1 = -1.02; // vertical range of the outline
+ctx.beginPath();
+pts.forEach(([x, y], i) => {
+  const px = (x * 0.98 + 1) / 2 * c.width, py = (Y0 - y) / (Y0 - Y1) * c.height;
+  i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+});
+ctx.closePath(); ctx.fill();
+const px = ctx.getImageData(0, 0, c.width, c.height).data, filled = [];
+for (let r = 0; r < ROWS; r++) for (let q = 0; q < COLS; q++) {
+  let a = 0;
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) a += px[((r * S + y) * c.width + q * S + x) * 4 + 3];
+  filled.push(a / (S * S * 255) > 0.35);
 }
-const masks = { rest: mask(1), beat: mask(1.08) };
-let tick = 0;
+const chars = [...(FORMULAS.join(" · ") + " · ")];
+const glyphs = [...new Set(chars)].filter(ch => ch !== " ");
+let k = 0;
+const base = filled.map(f => (f ? chars[k++ % chars.length] : " "));
 function frame() {
-  const m = (tick % 14 === 0 || tick % 14 === 2) ? masks.beat : masks.rest;
-  let k = 0, out = "";
+  let out = "";
   for (let r = 0; r < ROWS; r++) {
     for (let q = 0; q < COLS; q++) {
-      if (!m[r * COLS + q]) { out += " "; continue; }
-      const ch = chars[k++ % chars.length];
-      out += ch !== " " && Math.random() < 0.04 ? glyphs[Math.floor(Math.random() * glyphs.length)] : ch;
+      const ch = base[r * COLS + q];
+      out += ch !== " " && Math.random() < 0.05 ? glyphs[Math.floor(Math.random() * glyphs.length)] : ch;
     }
     out += "\n";
   }
   el.textContent = out;
-  tick++;
 }
 frame();
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(frame, 120);

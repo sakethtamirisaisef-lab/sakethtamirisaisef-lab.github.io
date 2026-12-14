@@ -4,7 +4,7 @@
   --dim: #8b91a1;
   --rule: #262a35;
   --accent: #4fd1c5;
-  --art: #e5484d;
+  --art: #e0782e;
   --chip: #1b1f29;
 }
 [data-mode="light"] {
@@ -13,7 +13,7 @@
   --dim: #6b7180;
   --rule: #dfe2e8;
   --accent: #0f8a80;
-  --art: #c8323a;
+  --art: #bf5700;
   --chip: #eceef3;
 }
 
@@ -68,7 +68,7 @@ a.org[href$=".html"]::after, a.org[href*=".html#"]::after { content: " →"; }
 .home-min footer svg { width: 24px; height: 24px; }
 
 pre#art {
-  flex: 1; margin: 0; font-family: inherit; font-size: 12px; line-height: 12px;
+  flex: 1; margin: 0; font-family: inherit; font-size: 11px; line-height: 11px;
   color: var(--art); text-align: center; user-select: none; white-space: pre;
 }
 
