@@ -55,7 +55,7 @@ a { color: inherit; }
 .home-top .topnav a::after { content: " →"; font-size: 13px; color: var(--dim); }
 .home-top .topnav a[target="_blank"]::after { content: " ↗"; }
 .home-top .topnav a:hover, .home-top .topnav a:hover::after { color: var(--accent); }
-.home-min { flex: 0 0 auto; width: min(620px, 100%); line-height: 1.4; }
+.home-min { flex: 0 0 auto; width: min(690px, 100%); line-height: 1.4; }
 .sig { display: block; width: min(250px, 70vw); height: auto; }
 .tagline { color: var(--dim); margin: 12px 0 0; font-size: 14px; }
 
