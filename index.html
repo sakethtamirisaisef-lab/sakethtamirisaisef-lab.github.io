@@ -12,8 +12,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261215j">
-  <script src="theme.js?v=20261215j"></script>
+  <link rel="stylesheet" href="style.css?v=20261215k">
+  <script src="theme.js?v=20261215k"></script>
 </head>
 <body>
 <header class="home-top">
@@ -85,12 +85,15 @@ const chars = [...(FORMULAS.join(" · ") + " · ")];
 const glyphs = [...new Set(chars)].filter(ch => ch !== " ");
 let k = 0;
 const base = filled.map(f => (f ? chars[k++ % chars.length] : " "));
-// 11px characters with line-height equal to size; only shrink when the space is too narrow
+// size the longhorn from the space actually left beside the list (max 10px), so it never runs off screen
 function fitArt() {
-  const wrap = el.parentElement, list = wrap.querySelector(".home-min");
-  const stacked = getComputedStyle(wrap).flexDirection.startsWith("column");
-  const avail = stacked ? wrap.clientWidth - 48 : wrap.clientWidth - list.offsetWidth - 120;
-  const px = Math.max(4, Math.min(11, avail / (COLS * 0.6)));
+  const wrap = el.parentElement, list = wrap.querySelector(".home-min"), cs = getComputedStyle(wrap);
+  el.style.fontSize = "10px"; el.style.lineHeight = "10px";
+  const w10 = el.scrollWidth;                                  // art width at 10px
+  const inner = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const stacked = cs.flexDirection.startsWith("column");
+  const avail = stacked ? inner : inner - list.offsetWidth - parseFloat(cs.columnGap || 36) - 8;
+  const px = Math.max(4, Math.min(10, 10 * avail / w10));
   el.style.fontSize = px + "px"; el.style.lineHeight = px + "px";
 }
 addEventListener("resize", fitArt);
