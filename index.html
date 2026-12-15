@@ -12,8 +12,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261215h">
-  <script src="theme.js?v=20261215h"></script>
+  <link rel="stylesheet" href="style.css?v=20261215j">
+  <script src="theme.js?v=20261215j"></script>
 </head>
 <body>
 <header class="home-top">
@@ -85,11 +85,13 @@ const chars = [...(FORMULAS.join(" · ") + " · ")];
 const glyphs = [...new Set(chars)].filter(ch => ch !== " ");
 let k = 0;
 const base = filled.map(f => (f ? chars[k++ % chars.length] : " "));
-// size the art to fill its column (never above 15px)
+// 11px characters with line-height equal to size; only shrink when the space is too narrow
 function fitArt() {
-  el.style.fontSize = "10px";
-  const px = Math.max(4, Math.min(15, 10 * el.clientWidth / Math.max(el.scrollWidth, 1)));
-  el.style.fontSize = px + "px"; el.style.lineHeight = (px * 1.25) + "px";
+  const wrap = el.parentElement, list = wrap.querySelector(".home-min");
+  const stacked = getComputedStyle(wrap).flexDirection.startsWith("column");
+  const avail = stacked ? wrap.clientWidth - 48 : wrap.clientWidth - list.offsetWidth - 120;
+  const px = Math.max(4, Math.min(11, avail / (COLS * 0.6)));
+  el.style.fontSize = px + "px"; el.style.lineHeight = px + "px";
 }
 addEventListener("resize", fitArt);
 function frame() {

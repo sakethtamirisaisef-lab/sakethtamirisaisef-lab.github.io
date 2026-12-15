@@ -167,8 +167,8 @@ pre#art {
 }
 
 /* ---------- list layout v2: one aligned grid, single-line rows ---------- */
-.home-wrap { max-width: 1320px; gap: 40px; padding-left: 48px; padding-right: 48px; }
-.home-top { max-width: 1320px; padding-left: 48px; padding-right: 48px; }
+.home-wrap { max-width: 1360px; gap: 36px; padding-left: 48px; padding-right: 48px; }
+.home-top { max-width: 1360px; padding-left: 48px; padding-right: 48px; }
 .home-min { width: auto; }
 .list {
   display: grid; grid-template-columns: max-content 90px max-content;
@@ -182,7 +182,7 @@ pre#art {
 .list .tile.center { justify-content: center; }
 .list .tile { width: 90px; height: 27px; justify-content: flex-start; padding: 2px 0; box-sizing: content-box; }
 .list .tile img.ut { max-height: 80%; max-width: 90%; }
-pre#art { flex: 1 1 0; min-width: 0; overflow: hidden; }
+pre#art { flex: 0 0 auto; overflow: visible; }
 
 @media (max-width: 1100px) {
   .home-wrap { flex-direction: column-reverse; align-items: flex-start; }
