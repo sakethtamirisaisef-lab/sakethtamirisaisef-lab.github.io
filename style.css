@@ -171,16 +171,16 @@ pre#art {
 .home-top { max-width: 1320px; padding-left: 48px; padding-right: 48px; }
 .home-min { width: auto; }
 .list {
-  display: grid; grid-template-columns: max-content 100px max-content;
+  display: grid; grid-template-columns: max-content 90px max-content;
   column-gap: 10px; row-gap: 3px; align-items: center;
 }
-.list h2 { grid-column: 1 / -1; margin: 20px 0 6px; color: var(--fg); font-size: 17px; text-decoration-color: var(--fg); text-decoration-thickness: 2px; }
+.list h2 { grid-column: 1 / -1; margin: 20px 0 6px; color: var(--fg); font-size: 15px; text-decoration-color: var(--fg); text-decoration-thickness: 2px; }
 .list h2:first-child { margin-top: 6px; }
 .list .row { display: contents; }
-.list .role { color: var(--fg); font-size: 16px; white-space: nowrap; line-height: 1.25; padding-right: 18px; }
-.list .org { font-size: 18px; white-space: nowrap; line-height: 1.25; margin-left: 10px; }
+.list .role { color: var(--fg); font-size: 14px; white-space: nowrap; line-height: 1.25; padding-right: 18px; }
+.list .org { font-size: 16px; white-space: nowrap; line-height: 1.25; margin-left: 10px; }
 .list .tile.center { justify-content: center; }
-.list .tile { width: 100px; height: 30px; justify-content: flex-start; padding: 2px 0; box-sizing: content-box; }
+.list .tile { width: 90px; height: 27px; justify-content: flex-start; padding: 2px 0; box-sizing: content-box; }
 .list .tile img.ut { max-height: 80%; max-width: 90%; }
 pre#art { flex: 1 1 0; min-width: 0; overflow: hidden; }
 
