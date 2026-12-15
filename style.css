@@ -1,4 +1,5 @@
 :root {
+  --tag: #60a5fa;
   --bg: #000000;
   --fg: #e6e8ee;
   --dim: #8b91a1;
@@ -9,6 +10,7 @@
   --sig: #9b7bff;
 }
 [data-mode="light"] {
+  --tag: #1d4ed8;
   --bg: #f7f8fa;
   --fg: #1d2030;
   --dim: #6b7180;
@@ -121,7 +123,7 @@ pre#art {
 .award-line { color: #f5b942; font-size: 14px; }
 .award-line::before { content: "★ "; }
 [data-mode="light"] .award-line { color: #a46a00; }
-.tags-line { color: var(--dim); font-size: 13px; }
+.tags-line { color: var(--tag); font-size: 13px; }
 .verdict { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--chip); color: var(--accent); }
 
 /* ---------- theme toggle ---------- */
@@ -148,3 +150,8 @@ pre#art {
 }
 .tile img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
 .tile.text { color: var(--fg); font-size: 9.5px; font-weight: 700; line-height: 1.15; text-align: center; letter-spacing: .03em; }
+
+/* logo on the right side of a project card */
+.tile.side { float: right; margin: 2px 0 8px 18px; justify-content: flex-end; }
+.item::after { content: ""; display: block; clear: both; }
+@media (max-width: 560px) { .tile.side { float: none; margin: 0 0 8px; justify-content: flex-start; } }
