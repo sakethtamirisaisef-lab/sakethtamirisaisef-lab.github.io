@@ -37,7 +37,7 @@ a { color: inherit; }
 
 /* ---------- home ---------- */
 .home-wrap {
-  display: flex; align-items: center; gap: 56px;
+  display: flex; align-items: center; gap: 40px;
   max-width: 1180px; margin: 0 auto; padding: 8px 24px 48px;
 }
 
@@ -85,7 +85,7 @@ a.org:hover { color: var(--accent); }
 .home-min footer svg { width: 24px; height: 24px; }
 
 pre#art {
-  flex: 1; margin: 0; font-family: inherit; font-size: 11px; line-height: 11px;
+  flex: 1; margin: 0; font-family: inherit; font-size: 10px; line-height: 10px;
   color: var(--art); text-align: center; user-select: none; white-space: pre;
 }
 
